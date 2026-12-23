@@ -2,6 +2,7 @@ import { Dashboard, Business, People, Description as DescriptionIcon } from "@mu
 import { Link, useLocation } from "react-router-dom";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import Inventory2Icon from "@mui/icons-material/Inventory2";
 
 interface Props {
   collapsed: boolean;
@@ -17,6 +18,7 @@ function Sidebar({ collapsed }: Props) {
     { to: "/rfqs", label: "RFQs", icon: <DescriptionIcon sx={{ fontSize: 22}} /> },
     { to: "/quotations", label: "Quotations", icon: <AttachMoneyIcon sx={{ fontSize: 22}} /> },
     { to: "/purchase-orders", label: "Purchase Orders", icon: <ShoppingCartIcon sx={{ fontSize: 22 }} /> },
+    { to: "/products", label: "Products", icon: <Inventory2Icon sx={{ fontSize: 22 }} /> },
   ];
 
   return (

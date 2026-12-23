@@ -23,10 +23,32 @@ public class SupplySphereDbContext : DbContext
 
     public DbSet<PurchaseOrder> PurchaseOrders { get; set; }
 
+    public DbSet<Product> Products { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(SupplySphereDbContext).Assembly);
+
+        modelBuilder.Entity<Product>(entity =>
+        {
+            entity.HasKey(p => p.ProductId);
+
+            entity.HasIndex(p => p.SKU)
+                .IsUnique();
+
+            entity.Property(p => p.ProductName)
+                .HasMaxLength(150)
+                .IsRequired();
+
+            entity.Property(p => p.SKU)
+                .HasMaxLength(50)
+                .IsRequired();
+
+            entity.Property(p => p.UnitOfMeasure)
+                .HasMaxLength(50)
+                .IsRequired();
+        });
     }
 }

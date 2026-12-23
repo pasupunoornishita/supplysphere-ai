@@ -10,6 +10,7 @@ import RFQDetails from "../pages/RFQDetails";
 import Quotations from "../pages/Quotations";
 import QuotationDetails from "../pages/QuotationDetails";
 import PurchaseOrders from "../pages/PurchaseOrders";
+import Products from "../pages/Products";
 
 function AppRoutes() {
   return (
@@ -65,6 +66,11 @@ function AppRoutes() {
         <Route
           path="/purchase-orders"
           element={<PurchaseOrders />}
+        />
+
+        <Route
+          path="/products"
+          element={<Products />}
         />
       </Routes>
     </BrowserRouter>
