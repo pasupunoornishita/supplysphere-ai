@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SupplySphere.API/SupplySphere.API.csproj" />
+  <Project Path="SupplySphere.Application/SupplySphere.Application.csproj" />
+  <Project Path="SupplySphere.Core/SupplySphere.Core.csproj" />
+  <Project Path="SupplySphere.Infrastructure/SupplySphere.Infrastructure.csproj" />
+</Solution>
