@@ -25,6 +25,8 @@ public class SupplySphereDbContext : DbContext
 
     public DbSet<Product> Products { get; set; }
 
+    public DbSet<Warehouse> Warehouses { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -49,6 +51,24 @@ public class SupplySphereDbContext : DbContext
             entity.Property(p => p.UnitOfMeasure)
                 .HasMaxLength(50)
                 .IsRequired();
+        });
+
+        modelBuilder.Entity<Warehouse>(entity =>
+        {
+            entity.HasKey(w => w.WarehouseId);
+
+            entity.Property(w => w.WarehouseName)
+                .HasMaxLength(150)
+                .IsRequired();
+
+            entity.Property(w => w.Location)
+                .HasMaxLength(250)
+                .IsRequired();
+            
+            entity.HasOne(w => w.Company)
+                .WithMany()
+                .HasForeignKey(w => w.CompanyId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }
