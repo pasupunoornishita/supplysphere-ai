@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: supplysphere-python-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: supplysphere-python-api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+
+  - type: web
+    name: supplysphere-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./SupplySphereUI/Backend/Dockerfile
+    dockerContext: ./SupplySphereUI/Backend
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__Issuer
+        value: SupplySphere
+      - key: Jwt__Audience
+        value: SupplySphereUsers
+      - key: PythonAI__BaseUrl
+        fromService:
+          type: web
+          name: supplysphere-python-api
+          envVarKey: RENDER_EXTERNAL_URL
