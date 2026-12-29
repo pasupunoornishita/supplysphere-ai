@@ -1,7 +1,4 @@
-from app.schemas.vendor_performance_schema import (
-    VendorPerformanceRequest
-)
-
+from app.schemas.vendor_performance_schema import (VendorPerformanceRequest)
 
 def analyze_vendor_performance(
     request: VendorPerformanceRequest

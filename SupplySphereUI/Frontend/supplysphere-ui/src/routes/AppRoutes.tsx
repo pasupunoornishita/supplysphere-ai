@@ -11,6 +11,8 @@ import Quotations from "../pages/Quotations";
 import QuotationDetails from "../pages/QuotationDetails";
 import PurchaseOrders from "../pages/PurchaseOrders";
 import Products from "../pages/Products";
+import Warehouses from "../pages/Warehouses";
+import InventoryPage from "../pages/Inventory";
 
 function AppRoutes() {
   return (
@@ -71,6 +73,16 @@ function AppRoutes() {
         <Route
           path="/products"
           element={<Products />}
+        />
+
+        <Route
+          path="/warehouses"
+          element={<Warehouses />}
+        />
+
+        <Route
+          path="/inventory"
+          element={<InventoryPage />}
         />
       </Routes>
     </BrowserRouter>

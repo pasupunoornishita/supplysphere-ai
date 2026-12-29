@@ -12,9 +12,7 @@ public class PythonAIService : IPythonAIService
         _httpClient = httpClient;
     }
 
-    public async Task<string> AnalyzeQuotationsAsync(
-        object request,
-        CancellationToken cancellationToken = default)
+    public async Task<string> AnalyzeQuotationsAsync(object request, CancellationToken cancellationToken = default)
     {
         var response = await _httpClient.PostAsJsonAsync(
             "api/ai/analyze-quotations",
@@ -29,20 +27,31 @@ public class PythonAIService : IPythonAIService
         );
     }
 
-    public async Task<string> AnalyzeVendorPerformanceAsync(
-        object request,
-        CancellationToken cancellationToken = default)
-        {
-            var response = await _httpClient.PostAsJsonAsync(
-                "api/ai/vendor-performance",
-                request,
-                cancellationToken
-            );
+    public async Task<string> AnalyzeVendorPerformanceAsync(object request, CancellationToken cancellationToken = default)
+    {
+        var response = await _httpClient.PostAsJsonAsync(
+            "api/ai/vendor-performance",
+            request,
+            cancellationToken
+        );
 
-            response.EnsureSuccessStatusCode();
+        response.EnsureSuccessStatusCode();
 
-            return await response.Content.ReadAsStringAsync(
-                cancellationToken
-            );
-        }
+        return await response.Content.ReadAsStringAsync(cancellationToken);
+    }
+
+    public async Task<string> AnalyzeInventoryAsync(object request, CancellationToken cancellationToken = default)
+    {
+        var response = await _httpClient.PostAsJsonAsync(
+            "api/ai/inventory-analysis",
+            request,
+            cancellationToken
+        );
+
+        response.EnsureSuccessStatusCode();
+
+        return await response.Content.ReadAsStringAsync(
+            cancellationToken
+        );
+    }
 }

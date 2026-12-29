@@ -11,6 +11,8 @@ from app.routers.quotation_analysis_router import router as quotation_analysis_r
 from app.services.quotation_analysis_service import analyze_quotations
 from app.routers.vendor_performance_router import router as vendor_performance_router
 from app.services.vendor_performance_service import analyze_vendor_performance
+from app.routers.inventory_analysis_router import router as inventory_analysis_router
+from app.services.inventory_analysis_service import analyze_inventory
 
 app = FastAPI(
     title="SupplySphere Python API",
@@ -23,6 +25,7 @@ initialize_database()
 app.include_router(activity_router)
 app.include_router(quotation_analysis_router)
 app.include_router(vendor_performance_router)
+app.include_router(inventory_analysis_router)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -44,7 +47,6 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-
 @app.get("/")
 def home():
     return {
@@ -52,7 +54,6 @@ def home():
         "backend": "Python FastAPI",
         "status": "Running"
     }
-
 
 @app.get("/api/health")
 def health_check():

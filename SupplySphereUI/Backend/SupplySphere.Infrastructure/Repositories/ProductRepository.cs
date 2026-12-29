@@ -32,35 +32,28 @@ public class ProductRepository : IProductRepository
     public async Task<Product> CreateAsync(Product product)
     {
         _context.Products.Add(product);
-
         await _context.SaveChangesAsync();
-
         return product;
     }
 
     public async Task<Product?> UpdateAsync(int id, Product product)
     {
         var existing = await _context.Products.FindAsync(id);
-
         if (existing == null)
             return null;
-
         existing.ProductName = product.ProductName;
         existing.SKU = product.SKU;
         existing.Description = product.Description;
         existing.UnitOfMeasure = product.UnitOfMeasure;
         existing.ReorderLevel = product.ReorderLevel;
         existing.IsActive = product.IsActive;
-
         await _context.SaveChangesAsync();
-
         return existing;
     }
 
     public async Task<bool> SKUExistsAsync(string sku, int? excludeProductId = null)
     {
-        return await _context.Products.AnyAsync(p =>
-            p.SKU == sku &&
+        return await _context.Products.AnyAsync(p => p.SKU == sku &&
             (
                 excludeProductId == null ||
                 p.ProductId != excludeProductId.Value

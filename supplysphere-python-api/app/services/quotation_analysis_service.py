@@ -1,6 +1,5 @@
 from app.schemas.quotation_schema import QuotationAnalysisRequest
 
-
 def analyze_quotations(request: QuotationAnalysisRequest):
 
     results = []

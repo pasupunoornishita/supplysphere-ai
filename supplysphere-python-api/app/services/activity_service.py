@@ -1,6 +1,5 @@
 from app.core.database import get_connection
 
-
 def create_activity(activity):
 
     connection = get_connection()

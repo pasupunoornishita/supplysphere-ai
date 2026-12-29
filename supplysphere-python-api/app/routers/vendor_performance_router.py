@@ -1,28 +1,16 @@
 from fastapi import APIRouter
-
-from app.schemas.vendor_performance_schema import (
-    VendorPerformanceRequest
-)
-
-from app.services.vendor_performance_service import (
-    analyze_vendor_performance
-)
-
+from app.schemas.vendor_performance_schema import (VendorPerformanceRequest)
+from app.services.vendor_performance_service import (analyze_vendor_performance)
 from app.schemas.activity_schema import AIActivityCreate
-
 from app.services.activity_service import create_activity
-
 
 router = APIRouter(
     prefix="/api/ai",
     tags=["Vendor Performance Analysis"]
 )
 
-
 @router.post("/vendor-performance")
-def analyze_vendor(
-    request: VendorPerformanceRequest
-):
+def analyze_vendor(request: VendorPerformanceRequest):
 
     result = analyze_vendor_performance(request)
 

@@ -40,8 +40,7 @@ public class VendorPerformanceController : ControllerBase
 
         var quotations = await _quotationService.GetAllAsync();
         var rfqs = await _rfqService.GetAllAsync();
-        var purchaseOrders =
-            await _purchaseOrderService.GetAllAsync();
+        var purchaseOrders = await _purchaseOrderService.GetAllAsync();
 
         var vendorQuotations = quotations
             .Where(q => q.VendorId == vendorId)

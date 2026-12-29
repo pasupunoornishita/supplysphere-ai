@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field
 
-
 class VendorPerformanceRequest(BaseModel):
     vendor_id: int
     vendor_name: str

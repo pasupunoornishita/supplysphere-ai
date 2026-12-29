@@ -69,6 +69,10 @@ builder.Services.AddScoped<IWarehouseRepository, WarehouseRepository>();
 
 builder.Services.AddScoped<IWarehouseService, WarehouseService>();
 
+builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
+
+builder.Services.AddScoped<IInventoryService, InventoryService>();
+
 
 builder.Services.AddCors(options =>
 {
