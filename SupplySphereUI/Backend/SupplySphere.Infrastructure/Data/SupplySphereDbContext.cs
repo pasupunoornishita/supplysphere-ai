@@ -1,7 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SupplySphere.Core.Entities;
-using System.Numerics;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace SupplySphere.Infrastructure.Data;
 

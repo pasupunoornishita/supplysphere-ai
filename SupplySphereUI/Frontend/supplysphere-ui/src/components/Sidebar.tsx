@@ -1,4 +1,4 @@
-import { Dashboard, Business, People, Description as DescriptionIcon, Warehouse } from "@mui/icons-material";
+import { Dashboard, Business, People, Description as DescriptionIcon } from "@mui/icons-material";
 import { Link, useLocation } from "react-router-dom";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
